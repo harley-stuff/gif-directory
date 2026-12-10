@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adam Brody | Répertoire</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <div class="desktop-window">
+    <div class="window-header">
+      <nav class="breadcrumb">
+        <a href="../index.html">📁 Bureau</a>
+        <span>\</span>
+        <span>Adam Brody</span>
+      </nav>
+
+      <div class="toolbar-actions">
+        <input type="text" id="searchInput" class="search-input" placeholder="Filtrer les sous-dossiers...">
+        <button id="themeToggle" class="theme-btn">🌙 Mode Nuit</button>
+      </div>
+    </div>
+
+    <main class="desktop-grid" id="folderGrid">
+      
+      <a href="../galeries/adam-nobody-wants-this-s02.html" class="folder-item">
+        <div class="folder-icon gallery"></div>
+        <span class="folder-name">Nobody Wants This S02 (2025)</span>
+        <span class="folder-meta">x gifs</span>
+      </a>
+
+      <a href="../galeries/adam-nobody-wants-this-s03.html" class="folder-item">
+        <div class="folder-icon gallery"></div>
+        <span class="folder-name">Nobody Wants This S03 (2026)</span>
+        <span class="folder-meta">x gifs</span>
+      </a>
+
+    </main>
+
+    <div class="window-footer">
+      <span id="itemCount">4 éléments</span>
+      <a href="../index.html" style="color: inherit; text-decoration: none;">⬅ Retour au bureau</a>
+    </div>
+  </div>
+
+<script>
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      themeToggle.textContent = theme === 'dark' ? '☀️ Mode Jour' : '🌙 Mode Nuit';
+      localStorage.setItem('theme', theme);
+    }
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    const items = Array.from(document.querySelectorAll('.folder-item'));
+    const itemCount = document.getElementById('itemCount');
+    let totalPersonGifs = 0;
+
+    async function countAllGifs() {
+      itemCount.textContent = `${items.length} dossier${items.length > 1 ? 's' : ''} (calcul...)`;
+
+      await Promise.all(items.map(async (item) => {
+        const meta = item.querySelector('.folder-meta');
+        const url = item.getAttribute('href');
+        if (!meta || !url) return;
+
+        try {
+          const response = await fetch(url);
+          if (!response.ok) throw new Error();
+          const html = await response.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const gifCount = doc.querySelectorAll('#gifGrid img').length;
+
+          totalPersonGifs += gifCount;
+          meta.textContent = `${gifCount} gif${gifCount > 1 ? 's' : ''}`;
+        } catch (e) {
+          meta.textContent = '0 gif';
+        }
+      }));
+
+      itemCount.textContent = `${items.length} dossier${items.length > 1 ? 's' : ''} • ${totalPersonGifs} gif${totalPersonGifs > 1 ? 's' : ''} au total`;
+    }
+
+    countAllGifs();
+
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      let visible = 0;
+      items.forEach(item => {
+        const match = item.textContent.toLowerCase().includes(term);
+        item.style.display = match ? 'flex' : 'none';
+        if (match) visible++;
+      });
+      itemCount.textContent = `${visible} dossier${visible > 1 ? 's' : ''} affiché${visible > 1 ? 's' : ''}`;
+    });
+  </script>
+
+</body>
+</html>
