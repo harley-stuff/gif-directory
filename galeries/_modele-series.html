@@ -17,7 +17,7 @@
       <nav class="breadcrumb">
         <a href="../index.html">📁 Bureau</a>
         <span>\</span>
-        <a href="../dossiers/PRENOMNOM.html">PRENOMNOM</a>
+        <a href="../dossiers/PRENOM-NOM.html">PRENOMNOM</a>
         <span>\</span>
         <span>MEDIA (20xx)</span>
       </nav>
@@ -58,13 +58,41 @@
 <img src="https://64.media.tumblr.com/09bcd3d7ebe4f47d191b6d04c2fe0c97/fe64ff163f01fc6f-9c/s540x810/063985abddc8de9082674685dd7d878457e311c7.gif">
 <img src="https://64.media.tumblr.com/cdcf6d78361a5d031bdef32d868f8886/fe64ff163f01fc6f-ea/s540x810/65405c7b97045c63bc8594f8551a24451818971b.gif">
 
+      <div class="episode-divider">Épisode 4</div>
+<img src="https://64.media.tumblr.com/cb93370ac7fda9dbb4e33eaf318fa3e1/fe64ff163f01fc6f-18/s540x810/1d3d0d47856fae529dfb680810c519992e5ebc5b.gif">
+<img src="https://64.media.tumblr.com/4f488c62457359b194ed839128315a73/fe64ff163f01fc6f-d5/s540x810/ddb9a5f250c4458a02d5ad0410427cfeaf5a3578.gif">
+   
+      <div class="episode-divider">Épisode 5</div>
+<img src="https://64.media.tumblr.com/1e44a5d9147cecb255c49a47e643c69c/fe64ff163f01fc6f-83/s540x810/cb8ab67ab2ca2d0a8a20c794138905afafea45d5.gif">
+<img src="https://64.media.tumblr.com/798a7844cb695668c3cfd6f6506f04f8/fe64ff163f01fc6f-bb/s540x810/02e914f9086dacdcd8986e909e61c742fd5ea54f.gif">
+        
+      <div class="episode-divider">Épisode 6</div>
+<img src="https://64.media.tumblr.com/09bcd3d7ebe4f47d191b6d04c2fe0c97/fe64ff163f01fc6f-9c/s540x810/063985abddc8de9082674685dd7d878457e311c7.gif">
+<img src="https://64.media.tumblr.com/cdcf6d78361a5d031bdef32d868f8886/fe64ff163f01fc6f-ea/s540x810/65405c7b97045c63bc8594f8551a24451818971b.gif">
+
+      <div class="episode-divider">Épisode 7</div>
+<img src="https://64.media.tumblr.com/cb93370ac7fda9dbb4e33eaf318fa3e1/fe64ff163f01fc6f-18/s540x810/1d3d0d47856fae529dfb680810c519992e5ebc5b.gif">
+<img src="https://64.media.tumblr.com/4f488c62457359b194ed839128315a73/fe64ff163f01fc6f-d5/s540x810/ddb9a5f250c4458a02d5ad0410427cfeaf5a3578.gif">
+   
+      <div class="episode-divider">Épisode 8</div>
+<img src="https://64.media.tumblr.com/1e44a5d9147cecb255c49a47e643c69c/fe64ff163f01fc6f-83/s540x810/cb8ab67ab2ca2d0a8a20c794138905afafea45d5.gif">
+<img src="https://64.media.tumblr.com/798a7844cb695668c3cfd6f6506f04f8/fe64ff163f01fc6f-bb/s540x810/02e914f9086dacdcd8986e909e61c742fd5ea54f.gif">
+        
+      <div class="episode-divider">Épisode 9</div>
+<img src="https://64.media.tumblr.com/09bcd3d7ebe4f47d191b6d04c2fe0c97/fe64ff163f01fc6f-9c/s540x810/063985abddc8de9082674685dd7d878457e311c7.gif">
+<img src="https://64.media.tumblr.com/cdcf6d78361a5d031bdef32d868f8886/fe64ff163f01fc6f-ea/s540x810/65405c7b97045c63bc8594f8551a24451818971b.gif">
+
+      <div class="episode-divider">Épisode 10</div>
+<img src="https://64.media.tumblr.com/09bcd3d7ebe4f47d191b6d04c2fe0c97/fe64ff163f01fc6f-9c/s540x810/063985abddc8de9082674685dd7d878457e311c7.gif">
+<img src="https://64.media.tumblr.com/cdcf6d78361a5d031bdef32d868f8886/fe64ff163f01fc6f-ea/s540x810/65405c7b97045c63bc8594f8551a24451818971b.gif">
+
 </main>
 
     </div>
 
     <div class="window-footer">
       <span id="itemCount">0 GIF</span>
-      <a href="../dossiers/-arjona.html" style="color: inherit; text-decoration: none;">⬅ Retour au dossier</a>
+      <a href="../dossiers/adria-arjona.html" style="color: inherit; text-decoration: none;">⬅ Retour au dossier</a>
     </div>
   </div>
 
@@ -186,6 +214,7 @@
           li.appendChild(subList);
           treeList.appendChild(li);
 
+          // Déplie automatiquement la personne correspondant à la série ouverte
           const parentBreadcrumb = document.querySelector('.breadcrumb a[href*="/dossiers/"]');
           if (parentBreadcrumb && new URL(parentBreadcrumb.href).pathname === personPath) {
             await loadSubFolders();
@@ -201,29 +230,86 @@
     buildFolderTree();
 
     const grid = document.getElementById('gifGrid');
-    const images = Array.from(grid.querySelectorAll('img'));
+    const tabsContainer = document.getElementById('episodeTabs');
+    const itemCount = document.getElementById('itemCount');
+    
+    let currentEpisode = 'all';
+    const episodes = [];
+    const episodeCounts = {};
 
-    images.forEach(img => {
-      img.setAttribute('loading', 'lazy');
+    Array.from(grid.children).forEach(el => {
+      if (el.classList.contains('episode-divider')) {
+        currentEpisode = el.textContent.trim();
+        el.dataset.episode = currentEpisode;
+        episodes.push({ id: currentEpisode, element: el });
+        episodeCounts[currentEpisode] = 0;
+      } else if (el.tagName === 'IMG') {
+        el.setAttribute('loading', 'lazy');
 
-      const card = document.createElement('div');
-      card.className = 'gif-card';
-      img.parentNode.insertBefore(card, img);
-      card.appendChild(img);
+        const card = document.createElement('div');
+        card.className = 'gif-card';
+        card.dataset.episode = currentEpisode;
+        if (episodeCounts[currentEpisode] !== undefined) {
+          episodeCounts[currentEpisode]++;
+        }
 
-      const btn = document.createElement('button');
-      btn.className = 'copy-btn';
-      btn.textContent = 'Copier le lien';
-      btn.onclick = () => {
-        navigator.clipboard.writeText(img.src).then(() => {
-          btn.textContent = '✓ Copié !';
-          setTimeout(() => btn.textContent = 'Copier le lien', 1500);
-        });
-      };
-      card.appendChild(btn);
+        el.parentNode.insertBefore(card, el);
+        card.appendChild(el);
+
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.textContent = 'Copier le lien';
+        btn.onclick = () => {
+          navigator.clipboard.writeText(el.src).then(() => {
+            btn.textContent = '✓ Copié !';
+            setTimeout(() => btn.textContent = 'Copier le lien', 1500);
+          });
+        };
+        card.appendChild(btn);
+      }
     });
 
-    document.getElementById('itemCount').textContent = `${images.length} GIF${images.length > 1 ? 's' : ''}`;
+    episodes.forEach(ep => {
+      const count = episodeCounts[ep.id];
+      const badge = document.createElement('span');
+      badge.textContent = `${count} GIF${count > 1 ? 's' : ''}`;
+      ep.element.appendChild(badge);
+    });
+
+    const totalImages = document.querySelectorAll('.gif-card').length;
+    itemCount.textContent = `${totalImages} GIF${totalImages > 1 ? 's' : ''}`;
+
+    function filterByEpisode(selectedId, clickedBtn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      clickedBtn.classList.add('active');
+
+      let visibleCount = 0;
+      document.querySelectorAll('.episode-divider, .gif-card').forEach(el => {
+        const show = selectedId === 'all' || el.dataset.episode === selectedId;
+        el.style.display = show ? 'flex' : 'none';
+        if (show && el.classList.contains('gif-card')) visibleCount++;
+      });
+
+      itemCount.textContent = `${visibleCount} GIF${visibleCount > 1 ? 's' : ''}`;
+    }
+
+    if (episodes.length > 0) {
+      const allBtn = document.createElement('button');
+      allBtn.className = 'tab-btn active';
+      allBtn.textContent = `Tous (${totalImages})`;
+      allBtn.onclick = () => filterByEpisode('all', allBtn);
+      tabsContainer.appendChild(allBtn);
+
+      episodes.forEach(ep => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn';
+        const shortLabel = ep.id.split('—')[0].trim();
+        btn.textContent = `${shortLabel} (${episodeCounts[ep.id]})`;
+        btn.title = ep.id;
+        btn.onclick = () => filterByEpisode(ep.id, btn);
+        tabsContainer.appendChild(btn);
+      });
+    }
   </script>
 
 </body>
