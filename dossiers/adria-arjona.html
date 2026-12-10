@@ -9,7 +9,6 @@
 <body>
 
   <div class="desktop-window">
-    <!-- Barre supérieure -->
     <div class="window-header">
       <nav class="breadcrumb">
         <a href="../index.html">📁 Bureau</a>
@@ -23,7 +22,6 @@
       </div>
     </div>
 
-    <!-- Grille des sous-dossiers d'Adria Arjona -->
     <main class="desktop-grid" id="folderGrid">
       
       <a href="../galeries/adria-father-of-the-bride.html" class="folder-item">
@@ -52,7 +50,6 @@
 
     </main>
 
-    <!-- Barre d'état en bas -->
     <div class="window-footer">
       <span id="itemCount">3 éléments</span>
       <a href="../index.html" style="color: inherit; text-decoration: none;">⬅ Retour au bureau</a>
@@ -60,7 +57,6 @@
   </div>
 
   <script>
-    // Gestion du Mode Jour / Nuit
     const themeToggle = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('theme') || 'light';
     
@@ -76,7 +72,6 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    // Filtre de recherche instantané
     const searchInput = document.getElementById('searchInput');
     const items = document.querySelectorAll('.folder-item');
     const itemCount = document.getElementById('itemCount');
