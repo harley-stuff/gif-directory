@@ -9,7 +9,6 @@
 <body>
 
   <div class="desktop-window">
-    <!-- Barre supérieure -->
     <div class="window-header">
       <div class="toolbar-actions">
         <button id="sidebarToggle" class="theme-btn" title="Afficher/Masquer l'arborescence">📂 Dossiers</button>
@@ -28,10 +27,8 @@
       </div>
     </div>
 
-    <!-- Corps de l'explorateur : Volet gauche + Grille des GIFs -->
     <div class="explorer-body">
       
-      <!-- Volet latéral rétractable -->
       <aside class="folder-sidebar" id="folderSidebar">
         <div class="sidebar-title">
           <span>Tous les dossiers</span>
@@ -45,19 +42,16 @@
         </div>
       </aside>
 
-      <!-- Grille des GIFs : collez toutes vos balises <img> directement ici -->
       <main class="gif-grid" id="gifGrid">
         
         <img src="https://64.media.tumblr.com/fe0b466d8e585cdfd7333f5db76eeaf9/ead575448fd829ec-b1/s540x810/328f39ddb809a57a7d268063b7eae21b8986ebd3.gif" srcset="https://64.media.tumblr.com/fe0b466d8e585cdfd7333f5db76eeaf9/ead575448fd829ec-b1/s540x810/328f39ddb809a57a7d268063b7eae21b8986ebd3.gif">
         <img src="https://64.media.tumblr.com/7dfa6fef118c2cd622d8e4cfa896c987/ead575448fd829ec-5d/s540x810/6a452af78459ef712535a922464e0f9146600685.gif" srcset="https://64.media.tumblr.com/7dfa6fef118c2cd622d8e4cfa896c987/ead575448fd829ec-5d/s540x810/6a452af78459ef712535a922464e0f9146600685.gif">
 
-        <!-- COLLEZ LA SUITE DE VOS BALISES <img ...> ICI -->
 
       </main>
 
     </div>
 
-    <!-- Barre d'état Windows 98 en bas -->
     <div class="window-footer">
       <span id="itemCount">0 GIF</span>
       <a href="../dossiers/adria-arjona.html" style="color: inherit; text-decoration: none;">⬅ Retour au dossier</a>
@@ -65,7 +59,6 @@
   </div>
 
   <script>
-    // 1. Gestion du Mode Jour / Nuit
     const themeToggle = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('theme') || 'light';
     
@@ -81,7 +74,6 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    // 2. Volet latéral rétractable (mémorise l'état ouvert/fermé)
     const sidebar = document.getElementById('folderSidebar');
     const sidebarToggle = document.getElementById('sidebarToggle');
     const sidebarClose = document.getElementById('sidebarClose');
@@ -98,7 +90,6 @@
     sidebarToggle.addEventListener('click', toggleSidebar);
     sidebarClose.addEventListener('click', toggleSidebar);
 
-    // 3. Construction automatique de l'arborescence depuis index.html
     async function buildFolderTree() {
       const treeList = document.getElementById('treeRootList');
       const indexUrl = new URL('../index.html', window.location.href).href;
@@ -138,7 +129,6 @@
           subList.className = 'tree-sublist';
           let loaded = false;
 
-          // Fonction pour charger les sous-dossiers d'une personne au clic sur [+]
           async function loadSubFolders() {
             if (loaded) return;
             loaded = true;
@@ -186,7 +176,6 @@
           li.appendChild(subList);
           treeList.appendChild(li);
 
-          // Déplie automatiquement la personne correspondant à la galerie ouverte
           const parentBreadcrumb = document.querySelector('.breadcrumb a[href*="/dossiers/"]');
           if (parentBreadcrumb && new URL(parentBreadcrumb.href).pathname === personPath) {
             await loadSubFolders();
@@ -201,7 +190,6 @@
 
     buildFolderTree();
 
-    // 4. Mise en forme automatique des balises <img> collées
     const grid = document.getElementById('gifGrid');
     const images = Array.from(grid.querySelectorAll('img'));
 
@@ -225,7 +213,6 @@
       card.appendChild(btn);
     });
 
-    // 5. Compteur automatique
     document.getElementById('itemCount').textContent = `${images.length} GIF${images.length > 1 ? 's' : ''}`;
   </script>
 
