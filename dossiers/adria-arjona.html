@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adria Arjona — Répertoire</title>
+  <title>Adria Arjona</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
   <div class="desktop-window">
-    <!-- Barre supérieure -->
     <div class="window-header">
       <div class="toolbar-actions">
         <button id="sidebarToggle" class="theme-btn" title="Afficher/Masquer l'arborescence">📂 Dossiers</button>
@@ -27,10 +26,8 @@
       </div>
     </div>
 
-    <!-- Corps de l'explorateur : Volet gauche + Grille des sous-dossiers -->
     <div class="explorer-body">
       
-      <!-- Volet latéral rétractable -->
       <aside class="folder-sidebar" id="folderSidebar">
         <div class="sidebar-title">
           <span>Tous les dossiers</span>
@@ -44,7 +41,6 @@
         </div>
       </aside>
 
-      <!-- Grille des sous-dossiers d'Adria Arjona -->
       <main class="desktop-grid" id="folderGrid">
         
         <a href="../galeries/adria-father-of-the-bride.html" class="folder-item">
@@ -65,13 +61,11 @@
           <span class="folder-meta">...</span>
         </a>
 
-        <!-- Pour ajouter un nouveau sous-dossier, copiez-collez un bloc <a href="..."> ici -->
 
       </main>
 
     </div>
 
-    <!-- Barre d'état en bas -->
     <div class="window-footer">
       <span id="itemCount">0 dossier</span>
       <a href="../index.html" style="color: inherit; text-decoration: none;">⬅ Retour au bureau</a>
@@ -79,7 +73,6 @@
   </div>
 
   <script>
-    // 1. Gestion du Mode Jour / Nuit
     const themeToggle = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('theme') || 'light';
     
@@ -95,7 +88,6 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    // 2. Volet latéral rétractable (mémorise l'état ouvert/fermé)
     const sidebar = document.getElementById('folderSidebar');
     const sidebarToggle = document.getElementById('sidebarToggle');
     const sidebarClose = document.getElementById('sidebarClose');
@@ -112,7 +104,6 @@
     sidebarToggle.addEventListener('click', toggleSidebar);
     sidebarClose.addEventListener('click', toggleSidebar);
 
-    // 3. Construction automatique de l'arborescence depuis index.html
     async function buildFolderTree() {
       const treeList = document.getElementById('treeRootList');
       const indexUrl = new URL('../index.html', window.location.href).href;
@@ -145,7 +136,6 @@
 
           const link = document.createElement('a');
           link.className = 'tree-link';
-          // Surligne en bleu le dossier de la personne actuellement ouverte
           if (personPath === currentPath) {
             link.classList.add('active');
           }
@@ -199,7 +189,6 @@
           li.appendChild(subList);
           treeList.appendChild(li);
 
-          // Déplie automatiquement le dossier de la page ouverte
           if (personPath === currentPath) {
             await loadSubFolders();
             li.classList.add('open');
@@ -213,7 +202,6 @@
 
     buildFolderTree();
 
-    // 4. Comptage automatique des GIFs dans chaque galerie + total du dossier
     const items = Array.from(document.querySelectorAll('.folder-item'));
     const itemCount = document.getElementById('itemCount');
     let totalPersonGifs = 0;
@@ -245,7 +233,6 @@
 
     countAllGifs();
 
-    // 5. Filtre de recherche instantané
     const searchInput = document.getElementById('searchInput');
     searchInput.addEventListener('input', (e) => {
       const term = e.target.value.toLowerCase();
