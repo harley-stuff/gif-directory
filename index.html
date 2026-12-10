@@ -117,7 +117,7 @@
     </div>
   </div>
 
-  <script>
+<script>
     const themeToggle = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('theme') || 'light';
     
@@ -133,41 +133,63 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    const items = document.querySelectorAll('.folder-item');
+    const items = Array.from(document.querySelectorAll('.folder-item'));
     const itemCount = document.getElementById('itemCount');
-    itemCount.textContent = `${items.length} élément${items.length > 1 ? 's' : ''}`;
+    let grandTotalGifs = 0;
 
-    items.forEach(async (item) => {
-      const meta = item.querySelector('.folder-meta');
-      const url = item.getAttribute('href');
-      if (!meta || !url) return;
+    async function calculateDirectoryStats() {
+      itemCount.textContent = `${items.length} dossier${items.length > 1 ? 's' : ''} (comptage...)`;
 
-      try {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error('Page introuvable');
-        
-        const html = await response.text();
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        const subFoldersCount = doc.querySelectorAll('.folder-item').length;
-        
-        meta.textContent = `${subFoldersCount} dossier${subFoldersCount > 1 ? 's' : ''}`;
-      } catch (e) {
-        meta.textContent = '0 dossier';
-      }
-    });
+      await Promise.all(items.map(async (item) => {
+        const meta = item.querySelector('.folder-meta');
+        const personUrl = item.getAttribute('href');
+        if (!meta || !personUrl) return;
+
+        try {
+          const res = await fetch(personUrl);
+          if (!res.ok) throw new Error();
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+
+          const subLinks = Array.from(doc.querySelectorAll('.folder-item'))
+            .map(a => a.getAttribute('href'))
+            .filter(Boolean);
+
+          let personGifs = 0;
+
+          await Promise.all(subLinks.map(async (relHref) => {
+            try {
+              const fullGalleryUrl = new URL(relHref, new URL(personUrl, window.location.href)).href;
+              const gRes = await fetch(fullGalleryUrl);
+              if (!gRes.ok) return;
+              const gHtml = await gRes.text();
+              const gDoc = new DOMParser().parseFromString(gHtml, 'text/html');
+              personGifs += gDoc.querySelectorAll('#gifGrid img').length;
+            } catch (e) {}
+          }));
+
+          grandTotalGifs += personGifs;
+          meta.textContent = `${subLinks.length} dossier${subLinks.length > 1 ? 's' : ''} • ${personGifs} gif${personGifs > 1 ? 's' : ''}`;
+        } catch (e) {
+          meta.textContent = '0 dossier';
+        }
+      }));
+
+      itemCount.textContent = `${items.length} dossier${items.length > 1 ? 's' : ''} • ${grandTotalGifs.toLocaleString('fr-FR')} gifs au total`;
+    }
+
+    calculateDirectoryStats();
 
     const searchInput = document.getElementById('searchInput');
-
     searchInput.addEventListener('input', (e) => {
       const term = e.target.value.toLowerCase();
       let visible = 0;
       items.forEach(item => {
-        const text = item.textContent.toLowerCase();
-        const match = text.includes(term);
+        const match = item.textContent.toLowerCase().includes(term);
         item.style.display = match ? 'flex' : 'none';
         if (match) visible++;
       });
-      itemCount.textContent = `${visible} élément${visible > 1 ? 's' : ''}`;
+      itemCount.textContent = `${visible} dossier${visible > 1 ? 's' : ''} affiché${visible > 1 ? 's' : ''}`;
     });
   </script>
 
