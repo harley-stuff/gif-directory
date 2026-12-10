@@ -1,5 +1,4 @@
 :root {
-  /* Fond façon bureau moderne */
   --bg-desktop: #f1f5f9;
   --bg-topbar: rgba(255, 255, 255, 0.85);
   --text-main: #0f172a;
@@ -41,7 +40,6 @@ body {
   transition: background-color 0.25s, color 0.25s;
 }
 
-/* Conteneur étendu sur 100% de l'écran */
 .desktop-window {
   width: 100%;
   min-height: 100vh;
@@ -49,7 +47,6 @@ body {
   flex-direction: column;
 }
 
-/* Barre de tâches / navigation collée en haut */
 .window-header {
   position: sticky;
   top: 0;
@@ -65,12 +62,10 @@ body {
   gap: 16px;
 }
 
-/* On masque les 3 points de fenêtre puisqu'on est en plein écran */
 .window-controls {
   display: none;
 }
 
-/* Fil d'Ariane (Chemin d'accès) */
 .breadcrumb {
   display: flex;
   align-items: center;
@@ -89,7 +84,6 @@ body {
   text-decoration: underline;
 }
 
-/* Recherche & Bouton Thème */
 .toolbar-actions {
   display: flex;
   align-items: center;
@@ -130,7 +124,6 @@ body {
   border-color: var(--hover-border);
 }
 
-/* Grille de dossiers étendue sur toute la largeur */
 .desktop-grid {
   width: 100%;
   padding: 36px 32px;
@@ -160,7 +153,6 @@ body {
   transform: translateY(-2px);
 }
 
-/* Icône de dossier */
 .folder-icon {
   width: 80px;
   height: 60px;
@@ -182,7 +174,6 @@ body {
   border-radius: 6px 6px 0 0;
 }
 
-/* Variante icône galerie (dernier niveau) */
 .folder-icon.gallery {
   background-color: #10b981;
 }
@@ -203,7 +194,6 @@ body {
   margin-top: 4px;
 }
 
-/* Barre des tâches en bas */
 .window-footer {
   border-top: 1px solid var(--border-color);
   background-color: var(--bg-topbar);
@@ -215,7 +205,6 @@ body {
   align-items: center;
 }
 
-/* --- ADAPTATION MOBILE & TABLETTE (RESPONSIVE) --- */
 @media (max-width: 680px) {
   .window-header {
     padding: 12px 16px;
