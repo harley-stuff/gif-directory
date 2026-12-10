@@ -627,3 +627,9 @@ body {
     max-height: 240px;
   }
 }
+
+.explorer-body .desktop-grid {
+  width: auto;
+  margin: 0;
+  flex-grow: 1;
+}
