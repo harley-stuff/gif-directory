@@ -92,7 +92,7 @@
 
     <div class="window-footer">
       <span id="itemCount">0 GIF</span>
-      <a href="../dossiers/-arjona.html" style="color: inherit; text-decoration: none;">⬅ Retour au dossier</a>
+      <a href="../dossiers/adria-arjona.html" style="color: inherit; text-decoration: none;">⬅ Retour au dossier</a>
     </div>
   </div>
 
@@ -214,6 +214,7 @@
           li.appendChild(subList);
           treeList.appendChild(li);
 
+          // Déplie automatiquement la personne correspondant à la série ouverte
           const parentBreadcrumb = document.querySelector('.breadcrumb a[href*="/dossiers/"]');
           if (parentBreadcrumb && new URL(parentBreadcrumb.href).pathname === personPath) {
             await loadSubFolders();
@@ -229,29 +230,86 @@
     buildFolderTree();
 
     const grid = document.getElementById('gifGrid');
-    const images = Array.from(grid.querySelectorAll('img'));
+    const tabsContainer = document.getElementById('episodeTabs');
+    const itemCount = document.getElementById('itemCount');
+    
+    let currentEpisode = 'all';
+    const episodes = [];
+    const episodeCounts = {};
 
-    images.forEach(img => {
-      img.setAttribute('loading', 'lazy');
+    Array.from(grid.children).forEach(el => {
+      if (el.classList.contains('episode-divider')) {
+        currentEpisode = el.textContent.trim();
+        el.dataset.episode = currentEpisode;
+        episodes.push({ id: currentEpisode, element: el });
+        episodeCounts[currentEpisode] = 0;
+      } else if (el.tagName === 'IMG') {
+        el.setAttribute('loading', 'lazy');
 
-      const card = document.createElement('div');
-      card.className = 'gif-card';
-      img.parentNode.insertBefore(card, img);
-      card.appendChild(img);
+        const card = document.createElement('div');
+        card.className = 'gif-card';
+        card.dataset.episode = currentEpisode;
+        if (episodeCounts[currentEpisode] !== undefined) {
+          episodeCounts[currentEpisode]++;
+        }
 
-      const btn = document.createElement('button');
-      btn.className = 'copy-btn';
-      btn.textContent = 'Copier le lien';
-      btn.onclick = () => {
-        navigator.clipboard.writeText(img.src).then(() => {
-          btn.textContent = '✓ Copié !';
-          setTimeout(() => btn.textContent = 'Copier le lien', 1500);
-        });
-      };
-      card.appendChild(btn);
+        el.parentNode.insertBefore(card, el);
+        card.appendChild(el);
+
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.textContent = 'Copier le lien';
+        btn.onclick = () => {
+          navigator.clipboard.writeText(el.src).then(() => {
+            btn.textContent = '✓ Copié !';
+            setTimeout(() => btn.textContent = 'Copier le lien', 1500);
+          });
+        };
+        card.appendChild(btn);
+      }
     });
 
-    document.getElementById('itemCount').textContent = `${images.length} GIF${images.length > 1 ? 's' : ''}`;
+    episodes.forEach(ep => {
+      const count = episodeCounts[ep.id];
+      const badge = document.createElement('span');
+      badge.textContent = `${count} GIF${count > 1 ? 's' : ''}`;
+      ep.element.appendChild(badge);
+    });
+
+    const totalImages = document.querySelectorAll('.gif-card').length;
+    itemCount.textContent = `${totalImages} GIF${totalImages > 1 ? 's' : ''}`;
+
+    function filterByEpisode(selectedId, clickedBtn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      clickedBtn.classList.add('active');
+
+      let visibleCount = 0;
+      document.querySelectorAll('.episode-divider, .gif-card').forEach(el => {
+        const show = selectedId === 'all' || el.dataset.episode === selectedId;
+        el.style.display = show ? 'flex' : 'none';
+        if (show && el.classList.contains('gif-card')) visibleCount++;
+      });
+
+      itemCount.textContent = `${visibleCount} GIF${visibleCount > 1 ? 's' : ''}`;
+    }
+
+    if (episodes.length > 0) {
+      const allBtn = document.createElement('button');
+      allBtn.className = 'tab-btn active';
+      allBtn.textContent = `Tous (${totalImages})`;
+      allBtn.onclick = () => filterByEpisode('all', allBtn);
+      tabsContainer.appendChild(allBtn);
+
+      episodes.forEach(ep => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn';
+        const shortLabel = ep.id.split('—')[0].trim();
+        btn.textContent = `${shortLabel} (${episodeCounts[ep.id]})`;
+        btn.title = ep.id;
+        btn.onclick = () => filterByEpisode(ep.id, btn);
+        tabsContainer.appendChild(btn);
+      });
+    }
   </script>
 
 </body>
