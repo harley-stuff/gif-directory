@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Father of the Bride (2022) — Adria Arjona</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <div class="desktop-window">
+    <!-- Barre du haut -->
+    <div class="window-header">
+      <nav class="breadcrumb">
+        <a href="../index.html">📁 Bureau</a>
+        <span>/</span>
+        <a href="../dossiers/adria-arjona.html">Adria Arjona</a>
+        <span>/</span>
+        <span>Father of the Bride (2022)</span>
+      </nav>
+
+      <div class="toolbar-actions">
+        <button id="themeToggle" class="theme-btn">🌙 Mode Nuit</button>
+      </div>
+    </div>
+
+    <!-- Grille des GIFs -->
+    <main class="gif-grid" id="gifGrid">
+      
+      <div class="gif-card">
+        <img src="https://lien-direct-vers-ton-gif-1.gif" alt="Adria Arjona GIF 1" loading="lazy">
+        <button class="copy-btn" onclick="copyGif(this, 'https://lien-direct-vers-ton-gif-1.gif')">Copier le lien</button>
+      </div>
+
+      <div class="gif-card">
+        <img src="https://lien-direct-vers-ton-gif-2.gif" alt="Adria Arjona GIF 2" loading="lazy">
+        <button class="copy-btn" onclick="copyGif(this, 'https://lien-direct-vers-ton-gif-2.gif')">Copier le lien</button>
+      </div>
+
+      <div class="gif-card">
+        <img src="https://lien-direct-vers-ton-gif-3.gif" alt="Adria Arjona GIF 3" loading="lazy">
+        <button class="copy-btn" onclick="copyGif(this, 'https://lien-direct-vers-ton-gif-3.gif')">Copier le lien</button>
+      </div>
+
+    </main>
+
+    <!-- Pied de fenêtre -->
+    <div class="window-footer">
+      <span id="itemCount">0 GIF</span>
+      <a href="../dossiers/adria-arjona.html" style="color: inherit; text-decoration: none;">⬅ Retour au dossier</a>
+    </div>
+  </div>
+
+  <script>
+    // Mode Jour / Nuit
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      themeToggle.textContent = theme === 'dark' ? '☀️ Mode Jour' : '🌙 Mode Nuit';
+      localStorage.setItem('theme', theme);
+    }
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Compteur automatique de GIFs
+    const totalGifs = document.querySelectorAll('.gif-card').length;
+    document.getElementById('itemCount').textContent = `${totalGifs} GIF${totalGifs > 1 ? 's' : ''}`;
+
+    // Fonction pour copier l'URL d'un GIF
+    function copyGif(button, url) {
+      navigator.clipboard.writeText(url).then(() => {
+        const originalText = button.textContent;
+        button.textContent = '✓ Copié !';
+        setTimeout(() => button.textContent = originalText, 1500);
+      });
+    }
+  </script>
+
+</body>
+</html>
