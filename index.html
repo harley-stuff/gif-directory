@@ -9,7 +9,6 @@
 <body>
 
   <div class="desktop-window">
-    <!-- Barre du haut -->
     <div class="window-header">
       <div class="window-controls">
         <span class="dot red"></span>
@@ -27,7 +26,6 @@
       </div>
     </div>
 
-    <!-- Grille des dossiers -->
     <main class="desktop-grid" id="folderGrid">
       
       <a href="dossiers/adria-arjona.html" class="folder-item">
@@ -50,7 +48,6 @@
 
     </main>
 
-    <!-- Pied de fenêtre -->
     <div class="window-footer">
       <span id="itemCount">3 éléments</span>
       <span>GitHub Pages Directory</span>
@@ -58,7 +55,6 @@
   </div>
 
   <script>
-    // Gestion du Mode Jour / Nuit avec sauvegarde dans le navigateur
     const themeToggle = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('theme') || 'light';
     
@@ -74,7 +70,6 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    // Filtre de recherche instantané
     const searchInput = document.getElementById('searchInput');
     const items = document.querySelectorAll('.folder-item');
     const itemCount = document.getElementById('itemCount');
