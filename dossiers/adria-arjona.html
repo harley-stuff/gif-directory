@@ -3,46 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Father of the Bride (2022) — Adria Arjona</title>
+  <title>Adria Arjona — Répertoire</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
   <div class="desktop-window">
-    <!-- Barre du haut -->
+    <!-- Barre supérieure -->
     <div class="window-header">
       <nav class="breadcrumb">
         <a href="../index.html">📁 Bureau</a>
-        <span>/</span>
-        <a href="../dossiers/adria-arjona.html">Adria Arjona</a>
-        <span>/</span>
-        <span>Father of the Bride (2022)</span>
+        <span>\</span>
+        <span>Adria Arjona</span>
       </nav>
 
       <div class="toolbar-actions">
+        <input type="text" id="searchInput" class="search-input" placeholder="Filtrer les sous-dossiers...">
         <button id="themeToggle" class="theme-btn">🌙 Mode Nuit</button>
       </div>
     </div>
 
-    <!-- Grille des GIFs : collez simplement vos balises <img> ici -->
-    <main class="gif-grid" id="gifGrid">
+    <!-- Grille des sous-dossiers d'Adria Arjona -->
+    <main class="desktop-grid" id="folderGrid">
       
-      <img src="https://64.media.tumblr.com/fe0b466d8e585cdfd7333f5db76eeaf9/ead575448fd829ec-b1/s540x810/328f39ddb809a57a7d268063b7eae21b8986ebd3.gif">
-      <img src="https://64.media.tumblr.com/7dfa6fef118c2cd622d8e4cfa896c987/ead575448fd829ec-5d/s540x810/6a452af78459ef712535a922464e0f9146600685.gif">
+      <a href="../galeries/adria-father-of-the-bride.html" class="folder-item">
+        <div class="folder-icon gallery"></div>
+        <span class="folder-name">Father of the Bride (2022)</span>
+        <span class="folder-meta">361 gifs</span>
+      </a>
 
-      <!-- Collez vos centaines d'autres <img> juste ici à la suite -->
+      <a href="../galeries/adria-irma-vep.html" class="folder-item">
+        <div class="folder-icon gallery"></div>
+        <span class="folder-name">Irma Vep (2022)</span>
+        <span class="folder-meta">120 gifs</span>
+      </a>
+
+      <a href="../galeries/adria-andor-s1.html" class="folder-item">
+        <div class="folder-icon gallery"></div>
+        <span class="folder-name">Andor — Saison 1 (2022)</span>
+        <span class="folder-meta">415 gifs</span>
+      </a>
+
+      <!-- Pour ajouter un nouveau sous-dossier, copiez-collez un bloc <a href="..."> ici -->
 
     </main>
 
-    <!-- Pied de fenêtre -->
+    <!-- Barre d'état en bas -->
     <div class="window-footer">
-      <span id="itemCount">0 GIF</span>
-      <a href="../dossiers/adria-arjona.html" style="color: inherit; text-decoration: none;">⬅ Retour au dossier</a>
+      <span id="itemCount">3 éléments</span>
+      <a href="../index.html" style="color: inherit; text-decoration: none;">⬅ Retour au bureau</a>
     </div>
   </div>
 
   <script>
-    // 1. Mode Jour / Nuit
+    // Gestion du Mode Jour / Nuit
     const themeToggle = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('theme') || 'light';
     
@@ -58,35 +72,22 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    // 2. Mise en forme automatique des balises <img> collées
-    const grid = document.getElementById('gifGrid');
-    const images = Array.from(grid.querySelectorAll('img'));
+    // Filtre de recherche instantané
+    const searchInput = document.getElementById('searchInput');
+    const items = document.querySelectorAll('.folder-item');
+    const itemCount = document.getElementById('itemCount');
 
-    images.forEach(img => {
-      // Active le chargement différé pour garder la page fluide
-      img.setAttribute('loading', 'lazy');
-
-      // Crée la carte et y déplace l'image
-      const card = document.createElement('div');
-      card.className = 'gif-card';
-      img.parentNode.insertBefore(card, img);
-      card.appendChild(img);
-
-      // Ajoute le bouton pour copier le lien Tumblr direct
-      const btn = document.createElement('button');
-      btn.className = 'copy-btn';
-      btn.textContent = 'Copier le lien';
-      btn.onclick = () => {
-        navigator.clipboard.writeText(img.src).then(() => {
-          btn.textContent = '✓ Copié !';
-          setTimeout(() => btn.textContent = 'Copier le lien', 1500);
-        });
-      };
-      card.appendChild(btn);
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      let visible = 0;
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        const match = text.includes(term);
+        item.style.display = match ? 'flex' : 'none';
+        if (match) visible++;
+      });
+      itemCount.textContent = `${visible} élément${visible > 1 ? 's' : ''}`;
     });
-
-    // 3. Compteur automatique
-    document.getElementById('itemCount').textContent = `${images.length} GIF${images.length > 1 ? 's' : ''}`;
   </script>
 
 </body>
