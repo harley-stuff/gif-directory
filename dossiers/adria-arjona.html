@@ -56,7 +56,7 @@
     </div>
   </div>
 
-  <script>
+<script>
     const themeToggle = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('theme') || 'light';
     
@@ -72,20 +72,47 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    const searchInput = document.getElementById('searchInput');
-    const items = document.querySelectorAll('.folder-item');
+    const items = Array.from(document.querySelectorAll('.folder-item'));
     const itemCount = document.getElementById('itemCount');
+    let totalPersonGifs = 0;
 
+    async function countAllGifs() {
+      itemCount.textContent = `${items.length} dossier${items.length > 1 ? 's' : ''} (calcul...)`;
+
+      await Promise.all(items.map(async (item) => {
+        const meta = item.querySelector('.folder-meta');
+        const url = item.getAttribute('href');
+        if (!meta || !url) return;
+
+        try {
+          const response = await fetch(url);
+          if (!response.ok) throw new Error();
+          const html = await response.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const gifCount = doc.querySelectorAll('#gifGrid img').length;
+
+          totalPersonGifs += gifCount;
+          meta.textContent = `${gifCount} gif${gifCount > 1 ? 's' : ''}`;
+        } catch (e) {
+          meta.textContent = '0 gif';
+        }
+      }));
+
+      itemCount.textContent = `${items.length} dossier${items.length > 1 ? 's' : ''} • ${totalPersonGifs} gif${totalPersonGifs > 1 ? 's' : ''} au total`;
+    }
+
+    countAllGifs();
+
+    const searchInput = document.getElementById('searchInput');
     searchInput.addEventListener('input', (e) => {
       const term = e.target.value.toLowerCase();
       let visible = 0;
       items.forEach(item => {
-        const text = item.textContent.toLowerCase();
-        const match = text.includes(term);
+        const match = item.textContent.toLowerCase().includes(term);
         item.style.display = match ? 'flex' : 'none';
         if (match) visible++;
       });
-      itemCount.textContent = `${visible} élément${visible > 1 ? 's' : ''}`;
+      itemCount.textContent = `${visible} dossier${visible > 1 ? 's' : ''} affiché${visible > 1 ? 's' : ''}`;
     });
   </script>
 
