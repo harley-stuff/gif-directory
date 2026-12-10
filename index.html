@@ -10,12 +10,6 @@
 
   <div class="desktop-window">
     <div class="window-header">
-      <div class="window-controls">
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot green"></span>
-      </div>
-
       <nav class="breadcrumb">
         <span>📁 Bureau</span>
       </nav>
@@ -27,34 +21,50 @@
     </div>
 
     <main class="desktop-grid" id="folderGrid">
+
+ <!-- ajouter fc 
+      
+      <a href="dossiers/prenom-nom.html" class="folder-item">
+        <div class="folder-icon"></div>
+        <span class="folder-name">PRENOM</span>
+        <span class="folder-meta">...</span>
+      </a>
+      
+      -->
+      <a href="dossiers/adam-brody.html" class="folder-item">
+        <div class="folder-icon"></div>
+        <span class="folder-name">Adam Brody</span>
+        <span class="folder-meta">...</span>
+      </a>
+
+      <a href="dossiers/adele-exarchopoulos.html" class="folder-item">
+        <div class="folder-icon"></div>
+        <span class="folder-name">Adèle Exarchopoulos</span>
+        <span class="folder-meta">...</span>
+      </a>
       
       <a href="dossiers/adria-arjona.html" class="folder-item">
         <div class="folder-icon"></div>
         <span class="folder-name">Adria Arjona</span>
-        <span class="folder-meta">3 dossiers</span>
+        <span class="folder-meta">...</span>
       </a>
 
-      <a href="dossiers/autre-dossier.html" class="folder-item">
-        <div class="folder-icon"></div>
-        <span class="folder-name">Oscar Isaac</span>
-        <span class="folder-meta">5 dossiers</span>
-      </a>
-
-      <a href="dossiers/autre-dossier-2.html" class="folder-item">
+      <a href="dossiers/pedro-pascal.html" class="folder-item">
         <div class="folder-icon"></div>
         <span class="folder-name">Pedro Pascal</span>
-        <span class="folder-meta">8 dossiers</span>
+        <span class="folder-meta">...</span>
       </a>
 
     </main>
 
     <div class="window-footer">
-      <span id="itemCount">3 éléments</span>
+      <span id="itemCount">0 élément</span>
       <span>GitHub Pages Directory</span>
     </div>
   </div>
 
   <script>
+    // 1. Gestion du Mode Jour / Nuit
     const themeToggle = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('theme') || 'light';
     
@@ -70,9 +80,32 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    const searchInput = document.getElementById('searchInput');
+    // 2. Comptage automatique des dossiers principaux et des sous-dossiers
     const items = document.querySelectorAll('.folder-item');
     const itemCount = document.getElementById('itemCount');
+    itemCount.textContent = `${items.length} élément${items.length > 1 ? 's' : ''}`;
+
+    items.forEach(async (item) => {
+      const meta = item.querySelector('.folder-meta');
+      const url = item.getAttribute('href');
+      if (!meta || !url) return;
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Page introuvable');
+        
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const subFoldersCount = doc.querySelectorAll('.folder-item').length;
+        
+        meta.textContent = `${subFoldersCount} dossier${subFoldersCount > 1 ? 's' : ''}`;
+      } catch (e) {
+        meta.textContent = '0 dossier';
+      }
+    });
+
+    // 3. Filtre de recherche instantané
+    const searchInput = document.getElementById('searchInput');
 
     searchInput.addEventListener('input', (e) => {
       const term = e.target.value.toLowerCase();
