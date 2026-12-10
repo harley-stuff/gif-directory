@@ -1,35 +1,58 @@
+/* === THÈME WINDOWS 98 (JOUR & NUIT) === */
 :root {
-  /* Fond façon bureau moderne */
-  --bg-desktop: #f1f5f9;
-  --bg-topbar: rgba(255, 255, 255, 0.85);
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --border-color: rgba(148, 163, 184, 0.3);
-  --hover-bg: rgba(59, 130, 246, 0.12);
-  --hover-border: rgba(59, 130, 246, 0.35);
-  --folder-front: #3b82f6;
-  --folder-back: #2563eb;
-  --input-bg: #ffffff;
+  /* Mode Jour : Windows 98 Classique */
+  --bg-desktop: #008080;         /* Bleu sarcelle iconique Win98 */
+  --win-bg: #c0c0c0;             /* Gris système Win98 */
+  --win-content: #ffffff;        /* Fond blanc des fenêtres explorateur */
+  --text-main: #000000;
+  --text-muted: #404040;
+  --titlebar-start: #000080;     /* Dégradé barre de titre */
+  --titlebar-end: #1084d0;
+  --titlebar-text: #ffffff;
+  --selection-bg: #000080;
+  --selection-text: #ffffff;
+  
+  /* Bordures biseautées 3D */
+  --border-light: #ffffff;
+  --border-mid: #dfdfdf;
+  --border-dark: #808080;
+  --border-darker: #000000;
+
+  /* Dossiers jaunes Win98 */
+  --folder-front: #ffd84d;
+  --folder-back: #e6b800;
+  --folder-border: #806600;
 }
 
 [data-theme="dark"] {
-  --bg-desktop: #0b1120;
-  --bg-topbar: rgba(15, 23, 42, 0.85);
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-color: rgba(51, 65, 85, 0.6);
-  --hover-bg: rgba(96, 165, 250, 0.14);
-  --hover-border: rgba(96, 165, 250, 0.35);
-  --folder-front: #60a5fa;
-  --folder-back: #3b82f6;
-  --input-bg: #1e293b;
+  /* Mode Nuit : Windows 98 Nocturne / Plus! Dark */
+  --bg-desktop: #051821;
+  --win-bg: #262626;
+  --win-content: #141414;
+  --text-main: #e8e8e8;
+  --text-muted: #9a9a9a;
+  --titlebar-start: #000050;
+  --titlebar-end: #0c4a78;
+  --titlebar-text: #ffffff;
+  --selection-bg: #1e40af;
+  --selection-text: #ffffff;
+
+  --border-light: #525252;
+  --border-mid: #3a3a3a;
+  --border-dark: #121212;
+  --border-darker: #000000;
+
+  --folder-front: #eab308;
+  --folder-back: #ca8a04;
+  --folder-border: #713f12;
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  border-radius: 0 !important; /* Zéro arrondi, angles stricts Win98 */
+  font-family: "Tahoma", "MS Sans Serif", "Segoe UI", Arial, sans-serif;
 }
 
 body {
@@ -38,109 +61,138 @@ body {
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  transition: background-color 0.25s, color 0.25s;
 }
 
-/* Conteneur étendu sur 100% de l'écran */
+/* Fenêtre principale étendue plein écran */
 .desktop-window {
   width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: var(--win-bg);
+  border-top: 2px solid var(--border-light);
+  border-left: 2px solid var(--border-light);
+  border-right: 2px solid var(--border-darker);
+  border-bottom: 2px solid var(--border-darker);
 }
 
-/* Barre de tâches / navigation collée en haut */
+/* Barre supérieure façon Explorateur Windows 98 */
 .window-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--bg-topbar);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-color);
-  padding: 14px 32px;
+  background-color: var(--win-bg);
+  border-bottom: 2px solid var(--border-dark);
+  box-shadow: inset 0 -1px 0 var(--border-darker);
+  padding: 6px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-/* On masque les 3 points de fenêtre puisqu'on est en plein écran */
-.window-controls {
-  display: none;
-}
-
-/* Fil d'Ariane (Chemin d'accès) */
+/* Barre d'adresse blanche enfoncée (effet 3D creux) */
 .breadcrumb {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 1rem;
-  font-weight: 600;
+  gap: 6px;
+  flex-grow: 1;
+  background-color: var(--win-content);
+  color: var(--text-main);
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  border-top: 2px solid var(--border-dark);
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+  box-shadow: inset 1px 1px 0 var(--border-darker);
+}
+
+.breadcrumb::before {
+  content: "Adresse :";
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-right: 4px;
 }
 
 .breadcrumb a {
-  color: var(--folder-front);
-  text-decoration: none;
-}
-
-.breadcrumb a:hover {
+  color: var(--text-main);
   text-decoration: underline;
 }
 
-/* Recherche & Bouton Thème */
+.breadcrumb a:hover {
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
+  text-decoration: none;
+}
+
+/* Barre d'outils (Recherche + Bouton Thème 3D) */
 .toolbar-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .search-input {
-  padding: 8px 14px;
-  width: 240px;
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
-  background: var(--input-bg);
+  padding: 4px 8px;
+  width: 210px;
+  background-color: var(--win-content);
   color: var(--text-main);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   outline: none;
-  transition: border-color 0.2s, width 0.2s;
+  border-top: 2px solid var(--border-dark);
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+  box-shadow: inset 1px 1px 0 var(--border-darker);
 }
 
-.search-input:focus {
-  border-color: var(--folder-front);
-}
-
+/* Bouton Win98 en relief */
 .theme-btn {
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
-  background: var(--input-bg);
+  padding: 4px 12px;
+  background-color: var(--win-bg);
   color: var(--text-main);
+  font-size: 0.88rem;
+  font-weight: bold;
   cursor: pointer;
-  font-size: 0.92rem;
-  font-weight: 500;
   white-space: nowrap;
-  transition: 0.2s;
+  border-top: 2px solid var(--border-light);
+  border-left: 2px solid var(--border-light);
+  border-right: 2px solid var(--border-darker);
+  border-bottom: 2px solid var(--border-darker);
+  box-shadow: inset -1px -1px 0 var(--border-dark), inset 1px 1px 0 var(--border-mid);
 }
 
-.theme-btn:hover {
-  background: var(--hover-bg);
-  border-color: var(--hover-border);
+.theme-btn:active {
+  border-top: 2px solid var(--border-darker);
+  border-left: 2px solid var(--border-darker);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+  box-shadow: inset 1px 1px 0 var(--border-dark);
+  padding: 5px 11px 3px 13px; /* Effet d'enfoncement au clic */
 }
 
-/* Grille de dossiers étendue sur toute la largeur */
+/* Zone d'affichage principale des dossiers (Fond blanc/sombre encastré) */
 .desktop-grid {
-  width: 100%;
-  padding: 36px 32px;
+  width: calc(100% - 12px);
+  margin: 6px auto;
+  padding: 24px 20px;
+  background-color: var(--win-content);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 20px;
   align-content: start;
   flex-grow: 1;
+  border-top: 2px solid var(--border-dark);
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+  box-shadow: inset 1px 1px 0 var(--border-darker);
 }
 
+/* Dossier individuel */
 .folder-item {
   display: flex;
   flex-direction: column;
@@ -148,80 +200,168 @@ body {
   text-align: center;
   text-decoration: none;
   color: var(--text-main);
-  padding: 18px 12px;
-  border-radius: 12px;
-  border: 1px solid transparent;
-  transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+  padding: 10px 6px;
+  border: 1px dotted transparent;
 }
 
+/* Sélection bleue iconique Windows 98 au survol */
 .folder-item:hover {
-  background-color: var(--hover-bg);
-  border-color: var(--hover-border);
-  transform: translateY(-2px);
+  border: 1px dotted var(--text-muted);
 }
 
-/* Icône de dossier */
+.folder-item:hover .folder-name {
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
+  outline: 1px dotted #ffff00;
+}
+
+/* Icône Dossier Jaune Windows 98 */
 .folder-icon {
-  width: 80px;
-  height: 60px;
+  width: 64px;
+  height: 46px;
   background-color: var(--folder-front);
-  border-radius: 5px 12px 10px 10px;
+  border: 1px solid var(--folder-border);
+  box-shadow: inset 1px 1px 0 #fff5cc, inset -1px -1px 0 var(--folder-back);
   position: relative;
-  margin-bottom: 14px;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+  margin-bottom: 10px;
 }
 
+/* Onglet supérieur du dossier */
 .folder-icon::before {
   content: "";
   position: absolute;
-  top: -9px;
-  left: 0;
-  width: 34px;
-  height: 11px;
+  top: -7px;
+  left: -1px;
+  width: 26px;
+  height: 7px;
   background-color: var(--folder-back);
-  border-radius: 6px 6px 0 0;
+  border: 1px solid var(--folder-border);
+  border-bottom: none;
 }
 
-/* Variante icône galerie (dernier niveau) */
-.folder-icon.gallery {
-  background-color: #10b981;
-}
-.folder-icon.gallery::before {
-  background-color: #059669;
+/* Variante dossier de galerie (avec petite bande de pellicule/aperçu) */
+.folder-icon.gallery::after {
+  content: "GIF";
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background-color: #000080;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 1px 3px;
+  letter-spacing: 0.5px;
 }
 
 .folder-name {
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.35;
+  font-size: 0.88rem;
+  line-height: 1.3;
+  padding: 1px 4px;
   word-break: break-word;
 }
 
 .folder-meta {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
-/* Barre des tâches en bas */
+/* --- GRILLE DE GALERIE (GIFS) STYLE WIN98 --- */
+.gif-grid {
+  width: calc(100% - 12px);
+  margin: 6px auto;
+  padding: 20px;
+  background-color: var(--win-content);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+  align-content: start;
+  flex-grow: 1;
+  border-top: 2px solid var(--border-dark);
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+  box-shadow: inset 1px 1px 0 var(--border-darker);
+}
+
+.gif-card {
+  position: relative;
+  background-color: var(--win-bg);
+  padding: 3px;
+  border-top: 2px solid var(--border-light);
+  border-left: 2px solid var(--border-light);
+  border-right: 2px solid var(--border-darker);
+  border-bottom: 2px solid var(--border-darker);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gif-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.copy-btn {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 3px 8px;
+  background-color: var(--win-bg);
+  color: var(--text-main);
+  font-size: 0.76rem;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0;
+  border-top: 2px solid var(--border-light);
+  border-left: 2px solid var(--border-light);
+  border-right: 2px solid var(--border-darker);
+  border-bottom: 2px solid var(--border-darker);
+}
+
+.gif-card:hover .copy-btn {
+  opacity: 1;
+}
+
+.copy-btn:active {
+  border-top: 2px solid var(--border-darker);
+  border-left: 2px solid var(--border-darker);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+}
+
+/* Barre d'état Windows 98 en bas avec compartiments encastrés */
 .window-footer {
-  border-top: 1px solid var(--border-color);
-  background-color: var(--bg-topbar);
-  padding: 10px 32px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
+  background-color: var(--win-bg);
+  padding: 4px 6px;
+  font-size: 0.8rem;
+  color: var(--text-main);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
 }
 
-/* --- ADAPTATION MOBILE & TABLETTE (RESPONSIVE) --- */
+.window-footer span,
+.window-footer a {
+  padding: 2px 8px;
+  border-top: 1px solid var(--border-dark);
+  border-left: 1px solid var(--border-dark);
+  border-right: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.window-footer span:first-child {
+  flex-grow: 1;
+}
+
+/* --- RESPONSIVE MOBILE --- */
 @media (max-width: 680px) {
   .window-header {
-    padding: 12px 16px;
+    padding: 6px;
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
   }
 
   .toolbar-actions {
@@ -234,105 +374,18 @@ body {
   }
 
   .desktop-grid {
-    padding: 20px 16px;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-    gap: 14px;
-  }
-
-  .folder-item {
-    padding: 12px 8px;
-  }
-
-  .folder-icon {
-    width: 64px;
-    height: 48px;
-    margin-bottom: 10px;
-  }
-
-  .folder-icon::before {
-    width: 26px;
-    height: 9px;
-    top: -7px;
-  }
-
-  .folder-name {
-    font-size: 0.86rem;
-  }
-
-  .window-footer {
-    padding: 10px 16px;
-  }
-}
-
-/* --- GRILLE DE GALERIE (GIFS) --- */
-.gif-grid {
-  width: 100%;
-  padding: 28px 32px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
-  align-content: start;
-  flex-grow: 1;
-}
-
-.gif-card {
-  position: relative;
-  border-radius: 10px;
-  overflow: hidden;
-  background-color: var(--input-bg);
-  border: 1px solid var(--border-color);
-  aspect-ratio: 16 / 10;
-  transition: transform 0.2s, border-color 0.2s;
-}
-
-.gif-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--folder-front);
-}
-
-.gif-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Bouton Copier le lien au survol */
-.copy-btn {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: none;
-  background: rgba(15, 23, 42, 0.8);
-  color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: 500;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.2s, background 0.2s;
-  backdrop-filter: blur(4px);
-}
-
-.gif-card:hover .copy-btn {
-  opacity: 1;
-}
-
-.copy-btn:hover {
-  background: var(--folder-front);
-}
-
-@media (max-width: 680px) {
-  .gif-grid {
-    padding: 16px;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    padding: 14px 10px;
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
     gap: 10px;
   }
 
+  .gif-grid {
+    padding: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+  }
+
   .copy-btn {
-    opacity: 1; /* Toujours visible sur mobile */
-    padding: 4px 8px;
-    font-size: 0.72rem;
+    opacity: 1;
   }
 }
