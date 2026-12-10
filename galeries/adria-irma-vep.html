@@ -8,8 +8,7 @@
 </head>
 <body>
 
-  <div class="desktop-window">
-    <!-- Barre supérieure -->
+  <div class="desktop-window has-tabs">
     <div class="window-header">
       <nav class="breadcrumb">
         <a href="../index.html">📁 Bureau</a>
@@ -24,17 +23,25 @@
       </div>
     </div>
 
-    <!-- Grille des GIFs : collez toutes vos balises <img> directement ici -->
+    <div class="episode-tabs" id="episodeTabs"></div>
+
     <main class="gif-grid" id="gifGrid">
       
+      <div class="episode-divider">Épisode 1 — The Severed Head</div>
       <img src="https://64.media.tumblr.com/fe0b466d8e585cdfd7333f5db76eeaf9/ead575448fd829ec-b1/s540x810/328f39ddb809a57a7d268063b7eae21b8986ebd3.gif" srcset="https://64.media.tumblr.com/fe0b466d8e585cdfd7333f5db76eeaf9/ead575448fd829ec-b1/s540x810/328f39ddb809a57a7d268063b7eae21b8986ebd3.gif">
-      <img src="https://64.media.tumblr.com/7dfa6fef118c2cd622d8e4cfa896c987/ead575448fd8e4cfa896c987/ead575448fd829ec-5d/s540x810/6a452af78459ef712535a922464e0f9146600685.gif" srcset="https://64.media.tumblr.com/7dfa6fef118c2cd622d8e4cfa896c987/ead575448fd829ec-5d/s540x810/6a452af78459ef712535a922464e0f9146600685.gif">
+      <img src="https://64.media.tumblr.com/7dfa6fef118c2cd622d8e4cfa896c987/ead575448fd829ec-5d/s540x810/6a452af78459ef712535a922464e0f9146600685.gif" srcset="https://64.media.tumblr.com/7dfa6fef118c2cd622d8e4cfa896c987/ead575448fd829ec-5d/s540x810/6a452af78459ef712535a922464e0f9146600685.gif">
 
-      <!-- COLLEZ LA SUITE DE VOS 361 BALISES <img ...> JUSTE ICI -->
+      <div class="episode-divider">Épisode 2 — Jean-Baptiste</div>
+      <img src="https://64.media.tumblr.com/fe0b466d8e585cdfd7333f5db76eeaf9/ead575448fd829ec-b1/s540x810/328f39ddb809a57a7d268063b7eae21b8986ebd3.gif" srcset="https://64.media.tumblr.com/fe0b466d8e585cdfd7333f5db76eeaf9/ead575448fd829ec-b1/s540x810/328f39ddb809a57a7d268063b7eae21b8986ebd3.gif">
+      <img src="https://64.media.tumblr.com/7dfa6fef118c2cd622d8e4cfa896c987/ead575448fd829ec-5d/s540x810/6a452af78459ef712535a922464e0f9146600685.gif" srcset="https://64.media.tumblr.com/7dfa6fef118c2cd622d8e4cfa896c987/ead575448fd829ec-5d/s540x810/6a452af78459ef712535a922464e0f9146600685.gif">
+
+
+      <div class="episode-divider">Épisode 3 — Dead Man's Escape</div>
+      <img src="https://64.media.tumblr.com/fe0b466d8e585cdfd7333f5db76eeaf9/ead575448fd829ec-b1/s540x810/328f39ddb809a57a7d268063b7eae21b8986ebd3.gif" srcset="https://64.media.tumblr.com/fe0b466d8e585cdfd7333f5db76eeaf9/ead575448fd829ec-b1/s540x810/328f39ddb809a57a7d268063b7eae21b8986ebd3.gif">
+      <img src="https://64.media.tumblr.com/7dfa6fef118c2cd622d8e4cfa896c987/ead575448fd829ec-5d/s540x810/6a452af78459ef712535a922464e0f9146600685.gif" srcset="https://64.media.tumblr.com/7dfa6fef118c2cd622d8e4cfa896c987/ead575448fd829ec-5d/s540x810/6a452af78459ef712535a922464e0f9146600685.gif">
 
     </main>
 
-    <!-- Barre d'état Windows 98 en bas -->
     <div class="window-footer">
       <span id="itemCount">0 GIF</span>
       <a href="../dossiers/adria-arjona.html" style="color: inherit; text-decoration: none;">⬅ Retour au dossier</a>
@@ -42,7 +49,6 @@
   </div>
 
   <script>
-    // 1. Gestion du Mode Jour / Nuit
     const themeToggle = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('theme') || 'light';
     
@@ -58,35 +64,87 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    // 2. Mise en forme automatique des balises <img> collées
     const grid = document.getElementById('gifGrid');
-    const images = Array.from(grid.querySelectorAll('img'));
+    const tabsContainer = document.getElementById('episodeTabs');
+    const itemCount = document.getElementById('itemCount');
+    
+    let currentEpisode = 'all';
+    const episodes = [];
+    const episodeCounts = {};
 
-    images.forEach(img => {
-      // Chargement différé pour que les 361 GIFs ne ralentissent pas la page
-      img.setAttribute('loading', 'lazy');
+    Array.from(grid.children).forEach(el => {
+      if (el.classList.contains('episode-divider')) {
+        currentEpisode = el.textContent.trim();
+        el.dataset.episode = currentEpisode;
+        episodes.push({ id: currentEpisode, element: el });
+        episodeCounts[currentEpisode] = 0;
+      } else if (el.tagName === 'IMG') {
+        el.setAttribute('loading', 'lazy');
 
-      // Création du cadre 3D Win98 autour de chaque GIF
-      const card = document.createElement('div');
-      card.className = 'gif-card';
-      img.parentNode.insertBefore(card, img);
-      card.appendChild(img);
+        const card = document.createElement('div');
+        card.className = 'gif-card';
+        card.dataset.episode = currentEpisode;
+        if (episodeCounts[currentEpisode] !== undefined) {
+          episodeCounts[currentEpisode]++;
+        }
 
-      // Ajout du bouton Win98 pour copier le lien direct
-      const btn = document.createElement('button');
-      btn.className = 'copy-btn';
-      btn.textContent = 'Copier le lien';
-      btn.onclick = () => {
-        navigator.clipboard.writeText(img.src).then(() => {
-          btn.textContent = '✓ Copié !';
-          setTimeout(() => btn.textContent = 'Copier le lien', 1500);
-        });
-      };
-      card.appendChild(btn);
+        el.parentNode.insertBefore(card, el);
+        card.appendChild(el);
+
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.textContent = 'Copier le lien';
+        btn.onclick = () => {
+          navigator.clipboard.writeText(el.src).then(() => {
+            btn.textContent = '✓ Copié !';
+            setTimeout(() => btn.textContent = 'Copier le lien', 1500);
+          });
+        };
+        card.appendChild(btn);
+      }
     });
 
-    // 3. Compteur automatique affiché dans la barre d'état
-    document.getElementById('itemCount').textContent = `${images.length} GIF${images.length > 1 ? 's' : ''}`;
+    episodes.forEach(ep => {
+      const count = episodeCounts[ep.id];
+      const badge = document.createElement('span');
+      badge.textContent = `${count} GIF${count > 1 ? 's' : ''}`;
+      ep.element.appendChild(badge);
+    });
+
+    const totalImages = document.querySelectorAll('.gif-card').length;
+    itemCount.textContent = `${totalImages} GIF${totalImages > 1 ? 's' : ''}`;
+
+    function filterByEpisode(selectedId, clickedBtn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      clickedBtn.classList.add('active');
+
+      let visibleCount = 0;
+      document.querySelectorAll('.episode-divider, .gif-card').forEach(el => {
+        const show = selectedId === 'all' || el.dataset.episode === selectedId;
+        el.style.display = show ? (el.classList.contains('episode-divider') ? 'flex' : 'flex') : 'none';
+        if (show && el.classList.contains('gif-card')) visibleCount++;
+      });
+
+      itemCount.textContent = `${visibleCount} GIF${visibleCount > 1 ? 's' : ''}`;
+    }
+
+    if (episodes.length > 0) {
+      const allBtn = document.createElement('button');
+      allBtn.className = 'tab-btn active';
+      allBtn.textContent = `Tous (${totalImages})`;
+      allBtn.onclick = () => filterByEpisode('all', allBtn);
+      tabsContainer.appendChild(allBtn);
+
+      episodes.forEach(ep => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn';
+        const shortLabel = ep.id.split('—')[0].trim();
+        btn.textContent = `${shortLabel} (${episodeCounts[ep.id]})`;
+        btn.title = ep.id;
+        btn.onclick = () => filterByEpisode(ep.id, btn);
+        tabsContainer.appendChild(btn);
+      });
+    }
   </script>
 
 </body>
