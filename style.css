@@ -1,27 +1,28 @@
 :root {
-  --bg-desktop: #e8eef5;
-  --bg-window: #ffffff;
-  --bg-topbar: #f3f6fa;
-  --text-main: #1e293b;
+  /* Fond façon bureau moderne */
+  --bg-desktop: #f1f5f9;
+  --bg-topbar: rgba(255, 255, 255, 0.85);
+  --text-main: #0f172a;
   --text-muted: #64748b;
-  --border-color: #cbd5e1;
+  --border-color: rgba(148, 163, 184, 0.3);
   --hover-bg: rgba(59, 130, 246, 0.12);
+  --hover-border: rgba(59, 130, 246, 0.35);
   --folder-front: #3b82f6;
   --folder-back: #2563eb;
-  --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  --input-bg: #ffffff;
 }
 
 [data-theme="dark"] {
-  --bg-desktop: #0f172a;
-  --bg-window: #1e293b;
-  --bg-topbar: #0f172a;
-  --text-main: #f1f5f9;
+  --bg-desktop: #0b1120;
+  --bg-topbar: rgba(15, 23, 42, 0.85);
+  --text-main: #f8fafc;
   --text-muted: #94a3b8;
-  --border-color: #334155;
-  --hover-bg: rgba(96, 165, 250, 0.15);
+  --border-color: rgba(51, 65, 85, 0.6);
+  --hover-bg: rgba(96, 165, 250, 0.14);
+  --hover-border: rgba(96, 165, 250, 0.35);
   --folder-front: #60a5fa;
   --folder-back: #3b82f6;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --input-bg: #1e293b;
 }
 
 * {
@@ -35,55 +36,48 @@ body {
   background-color: var(--bg-desktop);
   color: var(--text-main);
   min-height: 100vh;
-  padding: 20px;
+  margin: 0;
+  padding: 0;
   transition: background-color 0.25s, color 0.25s;
 }
 
-/* Fenêtre type Explorateur / Bureau */
+/* Conteneur étendu sur 100% de l'écran */
 .desktop-window {
-  max-width: 1100px;
-  margin: 0 auto;
-  background-color: var(--bg-window);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  min-height: 85vh;
+  width: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* Barre supérieure */
+/* Barre de tâches / navigation collée en haut */
 .window-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background-color: var(--bg-topbar);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-color);
-  padding: 12px 20px;
+  padding: 14px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
+  gap: 16px;
 }
 
+/* On masque les 3 points de fenêtre puisqu'on est en plein écran */
 .window-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: none;
 }
-
-.dot { width: 12px; height: 12px; border-radius: 50%; }
-.dot.red { background: #ef4444; }
-.dot.yellow { background: #f59e0b; }
-.dot.green { background: #10b981; }
 
 /* Fil d'Ariane (Chemin d'accès) */
 .breadcrumb {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
-  font-size: 0.95rem;
-  font-weight: 500;
-  flex-grow: 1;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .breadcrumb a {
@@ -99,40 +93,50 @@ body {
 .toolbar-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .search-input {
-  padding: 6px 12px;
-  border-radius: 6px;
+  padding: 8px 14px;
+  width: 240px;
+  border-radius: 8px;
   border: 1px solid var(--border-color);
-  background: var(--bg-window);
+  background: var(--input-bg);
   color: var(--text-main);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   outline: none;
+  transition: border-color 0.2s, width 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--folder-front);
 }
 
 .theme-btn {
-  padding: 6px 12px;
-  border-radius: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
   border: 1px solid var(--border-color);
-  background: var(--bg-window);
+  background: var(--input-bg);
   color: var(--text-main);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
   transition: 0.2s;
 }
 
 .theme-btn:hover {
   background: var(--hover-bg);
+  border-color: var(--hover-border);
 }
 
-/* Grille de dossiers */
+/* Grille de dossiers étendue sur toute la largeur */
 .desktop-grid {
-  padding: 30px;
+  width: 100%;
+  padding: 36px 32px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 28px;
   align-content: start;
   flex-grow: 1;
 }
@@ -144,39 +148,41 @@ body {
   text-align: center;
   text-decoration: none;
   color: var(--text-main);
-  padding: 15px 10px;
-  border-radius: 10px;
-  transition: background-color 0.2s, transform 0.15s;
+  padding: 18px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
 }
 
 .folder-item:hover {
   background-color: var(--hover-bg);
+  border-color: var(--hover-border);
   transform: translateY(-2px);
 }
 
-/* Icône de dossier dessinée en CSS */
+/* Icône de dossier */
 .folder-icon {
-  width: 72px;
-  height: 54px;
+  width: 80px;
+  height: 60px;
   background-color: var(--folder-front);
-  border-radius: 4px 10px 8px 8px;
+  border-radius: 5px 12px 10px 10px;
   position: relative;
-  margin-bottom: 12px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 14px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
 }
 
 .folder-icon::before {
   content: "";
   position: absolute;
-  top: -8px;
+  top: -9px;
   left: 0;
-  width: 30px;
-  height: 10px;
+  width: 34px;
+  height: 11px;
   background-color: var(--folder-back);
   border-radius: 6px 6px 0 0;
 }
 
-/* Variante icône fichier/galerie pour le dernier niveau */
+/* Variante icône galerie (dernier niveau) */
 .folder-icon.gallery {
   background-color: #10b981;
 }
@@ -185,25 +191,75 @@ body {
 }
 
 .folder-name {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.35;
   word-break: break-word;
 }
 
 .folder-meta {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   margin-top: 4px;
 }
 
-/* Barre d'état en bas */
+/* Barre des tâches en bas */
 .window-footer {
   border-top: 1px solid var(--border-color);
   background-color: var(--bg-topbar);
-  padding: 8px 20px;
-  font-size: 0.8rem;
+  padding: 10px 32px;
+  font-size: 0.82rem;
   color: var(--text-muted);
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+/* --- ADAPTATION MOBILE & TABLETTE (RESPONSIVE) --- */
+@media (max-width: 680px) {
+  .window-header {
+    padding: 12px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+  }
+
+  .search-input {
+    flex-grow: 1;
+    width: auto;
+  }
+
+  .desktop-grid {
+    padding: 20px 16px;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 14px;
+  }
+
+  .folder-item {
+    padding: 12px 8px;
+  }
+
+  .folder-icon {
+    width: 64px;
+    height: 48px;
+    margin-bottom: 10px;
+  }
+
+  .folder-icon::before {
+    width: 26px;
+    height: 9px;
+    top: -7px;
+  }
+
+  .folder-name {
+    font-size: 0.86rem;
+  }
+
+  .window-footer {
+    padding: 10px 16px;
+  }
 }
