@@ -49,6 +49,24 @@
         <span class="folder-meta">...</span>
       </a>
 
+      <a href="dossiers/alba-baptista.html" class="folder-item">
+        <div class="folder-icon"></div>
+        <span class="folder-name">Alba Baptista</span>
+        <span class="folder-meta">...</span>
+      </a>
+
+      <a href="dossiers/alejandro-speitzer.html" class="folder-item">
+        <div class="folder-icon"></div>
+        <span class="folder-name">Alejandro Speitzer</span>
+        <span class="folder-meta">...</span>
+      </a>
+
+      <a href="dossiers/alex-hogh-andersen.html" class="folder-item">
+        <div class="folder-icon"></div>
+        <span class="folder-name">Alex Høgh Andersen</span>
+        <span class="folder-meta">...</span>
+      </a>
+      
       <a href="dossiers/pedro-pascal.html" class="folder-item">
         <div class="folder-icon"></div>
         <span class="folder-name">Pedro Pascal</span>
@@ -64,7 +82,6 @@
   </div>
 
   <script>
-    // 1. Gestion du Mode Jour / Nuit
     const themeToggle = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('theme') || 'light';
     
@@ -80,7 +97,6 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    // 2. Comptage automatique des dossiers principaux et des sous-dossiers
     const items = document.querySelectorAll('.folder-item');
     const itemCount = document.getElementById('itemCount');
     itemCount.textContent = `${items.length} élément${items.length > 1 ? 's' : ''}`;
@@ -104,7 +120,6 @@
       }
     });
 
-    // 3. Filtre de recherche instantané
     const searchInput = document.getElementById('searchInput');
 
     searchInput.addEventListener('input', (e) => {
