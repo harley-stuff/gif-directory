@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adria Arjona — Répertoire</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <div class="desktop-window">
+    <!-- Barre du haut -->
+    <div class="window-header">
+      <div class="window-controls">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+
+      <nav class="breadcrumb">
+        <a href="../index.html">📁 Bureau</a>
+        <span>/</span>
+        <span>Adria Arjona</span>
+      </nav>
+
+      <div class="toolbar-actions">
+        <input type="text" id="searchInput" class="search-input" placeholder="Filtrer...">
+        <button id="themeToggle" class="theme-btn">🌙 Mode Nuit</button>
+      </div>
+    </div>
+
+    <!-- Grille des sous-dossiers -->
+    <main class="desktop-grid" id="folderGrid">
+      
+      <!-- Lien vers votre page finale de GIFs / contenu -->
+      <a href="https://votre-lien-ou-page-gifs-1.html" class="folder-item">
+        <div class="folder-icon gallery"></div>
+        <span class="folder-name">Father of the Bride (2022)</span>
+        <span class="folder-meta">361 gifs</span>
+      </a>
+
+      <a href="https://votre-lien-ou-page-gifs-2.html" class="folder-item">
+        <div class="folder-icon gallery"></div>
+        <span class="folder-name">Irma Vep (2022)</span>
+        <span class="folder-meta">120 gifs</span>
+      </a>
+
+      <a href="https://votre-lien-ou-page-gifs-3.html" class="folder-item">
+        <div class="folder-icon gallery"></div>
+        <span class="folder-name">Andor — Saison 1 (2022)</span>
+        <span class="folder-meta">415 gifs</span>
+      </a>
+
+    </main>
+
+    <!-- Pied de fenêtre -->
+    <div class="window-footer">
+      <span id="itemCount">3 éléments</span>
+      <a href="../index.html" style="color: inherit; text-decoration: none;">⬅ Retour au bureau</a>
+    </div>
+  </div>
+
+  <script>
+    // Même script pour conserver le mode Jour/Nuit et le filtre
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      themeToggle.textContent = theme === 'dark' ? '☀️ Mode Jour' : '🌙 Mode Nuit';
+      localStorage.setItem('theme', theme);
+    }
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const items = document.querySelectorAll('.folder-item');
+    const itemCount = document.getElementById('itemCount');
+
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      let visible = 0;
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        const match = text.includes(term);
+        item.style.display = match ? 'flex' : 'none';
+        if (match) visible++;
+      });
+      itemCount.textContent = `${visible} élément${visible > 1 ? 's' : ''}`;
+    });
+  </script>
+
+</body>
+</html>
