@@ -1,31 +1,26 @@
-/* === THÈME WINDOWS 98 (JOUR & NUIT) === */
 :root {
-  /* Mode Jour : Windows 98 Classique */
-  --bg-desktop: #008080;         /* Bleu sarcelle iconique Win98 */
-  --win-bg: #c0c0c0;             /* Gris système Win98 */
-  --win-content: #ffffff;        /* Fond blanc des fenêtres explorateur */
+  --bg-desktop: #008080;
+  --win-bg: #c0c0c0;
+  --win-content: #ffffff;
   --text-main: #000000;
   --text-muted: #404040;
-  --titlebar-start: #000080;     /* Dégradé barre de titre */
+  --titlebar-start: #000080;
   --titlebar-end: #1084d0;
   --titlebar-text: #ffffff;
   --selection-bg: #000080;
   --selection-text: #ffffff;
   
-  /* Bordures biseautées 3D */
   --border-light: #ffffff;
   --border-mid: #dfdfdf;
   --border-dark: #808080;
   --border-darker: #000000;
 
-  /* Dossiers jaunes Win98 */
   --folder-front: #ffd84d;
   --folder-back: #e6b800;
   --folder-border: #806600;
 }
 
 [data-theme="dark"] {
-  /* Mode Nuit : Windows 98 Nocturne / Plus! Dark */
   --bg-desktop: #051821;
   --win-bg: #262626;
   --win-content: #141414;
@@ -51,7 +46,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  border-radius: 0 !important; /* Zéro arrondi, angles stricts Win98 */
+  border-radius: 0 !important;
   font-family: "Tahoma", "MS Sans Serif", "Segoe UI", Arial, sans-serif;
 }
 
@@ -63,7 +58,6 @@ body {
   padding: 0;
 }
 
-/* Fenêtre principale étendue plein écran */
 .desktop-window {
   width: 100%;
   min-height: 100vh;
@@ -76,7 +70,6 @@ body {
   border-bottom: 2px solid var(--border-darker);
 }
 
-/* Barre supérieure façon Explorateur Windows 98 */
 .window-header {
   position: sticky;
   top: 0;
@@ -92,7 +85,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* Barre d'adresse blanche enfoncée (effet 3D creux) */
 .breadcrumb {
   display: flex;
   align-items: center;
@@ -128,7 +120,6 @@ body {
   text-decoration: none;
 }
 
-/* Barre d'outils (Recherche + Bouton Thème 3D) */
 .toolbar-actions {
   display: flex;
   align-items: center;
@@ -149,7 +140,6 @@ body {
   box-shadow: inset 1px 1px 0 var(--border-darker);
 }
 
-/* Bouton Win98 en relief */
 .theme-btn {
   padding: 4px 12px;
   background-color: var(--win-bg);
@@ -171,10 +161,9 @@ body {
   border-right: 2px solid var(--border-light);
   border-bottom: 2px solid var(--border-light);
   box-shadow: inset 1px 1px 0 var(--border-dark);
-  padding: 5px 11px 3px 13px; /* Effet d'enfoncement au clic */
+  padding: 5px 11px 3px 13px;
 }
 
-/* Zone d'affichage principale des dossiers (Fond blanc/sombre encastré) */
 .desktop-grid {
   width: calc(100% - 12px);
   margin: 6px auto;
@@ -192,7 +181,6 @@ body {
   box-shadow: inset 1px 1px 0 var(--border-darker);
 }
 
-/* Dossier individuel */
 .folder-item {
   display: flex;
   flex-direction: column;
@@ -204,7 +192,6 @@ body {
   border: 1px dotted transparent;
 }
 
-/* Sélection bleue iconique Windows 98 au survol */
 .folder-item:hover {
   border: 1px dotted var(--text-muted);
 }
@@ -215,7 +202,6 @@ body {
   outline: 1px dotted #ffff00;
 }
 
-/* Icône Dossier Jaune Windows 98 */
 .folder-icon {
   width: 64px;
   height: 46px;
@@ -226,7 +212,6 @@ body {
   margin-bottom: 10px;
 }
 
-/* Onglet supérieur du dossier */
 .folder-icon::before {
   content: "";
   position: absolute;
@@ -239,7 +224,6 @@ body {
   border-bottom: none;
 }
 
-/* Variante dossier de galerie (avec petite bande de pellicule/aperçu) */
 .folder-icon.gallery::after {
   content: "GIF";
   position: absolute;
@@ -266,7 +250,6 @@ body {
   margin-top: 3px;
 }
 
-/* --- GRILLE DE GALERIE (GIFS) STYLE WIN98 --- */
 .gif-grid {
   width: calc(100% - 12px);
   margin: 6px auto;
@@ -331,7 +314,6 @@ body {
   border-bottom: 2px solid var(--border-light);
 }
 
-/* Barre d'état Windows 98 en bas avec compartiments encastrés */
 .window-footer {
   background-color: var(--win-bg);
   padding: 4px 6px;
@@ -356,7 +338,6 @@ body {
   flex-grow: 1;
 }
 
-/* --- RESPONSIVE MOBILE --- */
 @media (max-width: 680px) {
   .window-header {
     padding: 6px;
@@ -388,4 +369,75 @@ body {
   .copy-btn {
     opacity: 1;
   }
+}
+
+.episode-tabs {
+  width: calc(100% - 12px);
+  margin: 8px auto 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 0 2px;
+}
+
+.tab-btn {
+  padding: 5px 12px;
+  background-color: var(--win-bg);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-top: 2px solid var(--border-light);
+  border-left: 2px solid var(--border-light);
+  border-right: 2px solid var(--border-darker);
+  border-bottom: none;
+  margin-bottom: -2px;
+  position: relative;
+  z-index: 1;
+}
+
+.tab-btn:hover {
+  background-color: var(--border-mid);
+}
+
+.tab-btn.active {
+  font-weight: bold;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  margin-top: -2px;
+  background-color: var(--win-content);
+  border-bottom: 2px solid var(--win-content);
+  z-index: 3;
+}
+
+.desktop-window.has-tabs .gif-grid {
+  margin-top: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.episode-divider {
+  grid-column: 1 / -1; 
+  background: linear-gradient(90deg, var(--titlebar-start), var(--titlebar-end));
+  color: var(--titlebar-text);
+  padding: 5px 10px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  border-top: 1px solid var(--border-light);
+  border-left: 1px solid var(--border-light);
+  border-right: 1px solid var(--border-darker);
+  border-bottom: 1px solid var(--border-darker);
+}
+
+.episode-divider:first-child {
+  margin-top: 0;
+}
+
+.episode-divider span {
+  font-size: 0.78rem;
+  font-weight: normal;
+  opacity: 0.9;
 }
