@@ -637,3 +637,191 @@ body {
   margin: 0;
   flex-grow: 1;
 }
+
+.folder-icon.avatar-folder::after {
+  content: "AVT";
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background-color: #800080;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 1px 3px;
+  letter-spacing: 0.5px;
+}
+
+.filter-bar {
+  width: calc(100% - 12px);
+  margin: 6px auto 0 auto;
+  padding: 6px 10px;
+  background-color: var(--win-bg);
+  border-top: 2px solid var(--border-light);
+  border-left: 2px solid var(--border-light);
+  border-right: 2px solid var(--border-darker);
+  border-bottom: 2px solid var(--border-darker);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.filter-label {
+  font-weight: bold;
+  color: var(--text-main);
+  margin-right: 4px;
+}
+
+.filter-btn {
+  padding: 3px 10px;
+  background-color: var(--win-bg);
+  color: var(--text-main);
+  font-size: 0.82rem;
+  cursor: pointer;
+  border-top: 2px solid var(--border-light);
+  border-left: 2px solid var(--border-light);
+  border-right: 2px solid var(--border-darker);
+  border-bottom: 2px solid var(--border-darker);
+}
+
+.filter-btn.active {
+  font-weight: bold;
+  background-color: var(--win-content);
+  border-top: 2px solid var(--border-darker);
+  border-left: 2px solid var(--border-darker);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+  box-shadow: inset 1px 1px 0 var(--border-dark);
+}
+
+.avatar-grid {
+  width: auto;
+  margin: 0;
+  flex-grow: 1;
+  padding: 20px;
+  background-color: var(--win-content);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 14px;
+  align-content: start;
+  border-top: 2px solid var(--border-dark);
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+  box-shadow: inset 1px 1px 0 var(--border-darker);
+}
+
+.avatar-card {
+  position: relative;
+  background-color: var(--win-bg);
+  padding: 3px;
+  cursor: zoom-in;
+  border-top: 2px solid var(--border-light);
+  border-left: 2px solid var(--border-light);
+  border-right: 2px solid var(--border-darker);
+  border-bottom: 2px solid var(--border-darker);
+  display: flex;
+  flex-direction: column;
+}
+
+.avatar-card:hover {
+  outline: 1px dotted var(--selection-bg);
+}
+
+.avatar-card img {
+  width: 100%;
+  aspect-ratio: 5 / 8; 
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 4px 2px 1px 2px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.avatar-tag-badge {
+  background-color: var(--win-content);
+  border: 1px solid var(--border-dark);
+  padding: 0 4px;
+}
+
+.win98-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.win98-modal-overlay.open {
+  display: flex;
+}
+
+.win98-modal {
+  background-color: var(--win-bg);
+  border-top: 2px solid var(--border-light);
+  border-left: 2px solid var(--border-light);
+  border-right: 2px solid var(--border-darker);
+  border-bottom: 2px solid var(--border-darker);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+  max-width: 95vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.win98-modal-titlebar {
+  background: linear-gradient(90deg, var(--titlebar-start), var(--titlebar-end));
+  color: var(--titlebar-text);
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.win98-modal-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.win98-modal-body img {
+  max-height: 68vh;
+  width: auto;
+  max-width: 100%;
+  border-top: 2px solid var(--border-dark);
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+}
+
+.win98-modal-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+@media (max-width: 680px) {
+  .avatar-grid {
+    padding: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px;
+  }
+}
